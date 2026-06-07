@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mitosys"
+dynamic = ["version"]
+description = "Controlled mitosis for AI agents — dynamic, effort-scored, recursive task decomposition with regulated division."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Swapnil Bhattacharya" }]
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+autogen  = ["autogen-agentchat>=0.4"]
+langgraph = ["langgraph>=0.2"]
+crewai   = ["crewai>=0.55"]
+all      = ["autogen-agentchat>=0.4", "langgraph>=0.2", "crewai>=0.55"]
+
+[project.scripts]
+mitosys = "mitosys.cli.main:app"
+
+[tool.hatch.version]
+path = "mitosys/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mitosys"]
